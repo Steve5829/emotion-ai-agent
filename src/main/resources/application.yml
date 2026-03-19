@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: chen-ai-agent
+  ai:
+    dashscope:
+      api-key: key # 这里填你的 Key
+      connect-timeout: 60
+      read-timeout: 60
+      chat:
+        options:
+          model: qwen-plus
+    # 如果使用 Ollama 本地模型
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: gemma3:1b
+
+  #datasource:
+   #url: jdbc:postgresql://rm-cn-lkx4lglsc0003ago.rwlb.rds.aliyuncs.com:5432/chen_ai_agent?sslmode=prefer
+    #username: myuser
+    #password: 13530290502Steve
+
+    #vectorstore:
+      #pgvector:
+       # index-type: HNSW
+        #dimensions: 1536
+        #distance-type: COSINE_DISTANCE
+        #max-document-batch-size: 10000
+
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+
+# Knife4j 配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.yupi.yuaiagent.controller
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+search-api:
+  api-key: 你的 API Key
